@@ -1,0 +1,144 @@
+/* ============================================================
+   GLOBAL STYLES — Portfolio Alex Morgan
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg-dark: #0f172a;
+  --bg-card: #1e293b;
+  --pastel-violet: #c4b5fd;
+  --pastel-blue: #93c5fd;
+  --pastel-cyan: #67e8f9;
+  --pastel-orange: #fdba74;
+  --pastel-pink: #f9a8d4;
+  --text-soft: #e2e8f0;
+  --pastel-green: #86efac;
+}
+
+* {
+  scroll-behavior: smooth;
+  box-sizing: border-box;
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-dark);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+  color: var(--text-soft);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+
+/* ── Glassmorphism ── */
+.glass {
+  background: rgba(30, 41, 59, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.glass-light {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ── Glow effects ── */
+.glow-violet { box-shadow: 0 0 30px rgba(196,181,253,0.25), 0 0 60px rgba(196,181,253,0.08); }
+.glow-blue   { box-shadow: 0 0 30px rgba(147,197,253,0.25), 0 0 60px rgba(147,197,253,0.08); }
+.glow-cyan   { box-shadow: 0 0 30px rgba(103,232,249,0.25), 0 0 60px rgba(103,232,249,0.08); }
+.glow-orange { box-shadow: 0 0 30px rgba(253,186,116,0.20), 0 0 60px rgba(253,186,116,0.06); }
+.glow-pink   { box-shadow: 0 0 30px rgba(249,168,212,0.20), 0 0 60px rgba(249,168,212,0.06); }
+
+/* ── Animations ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-20px); }
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes blobMorph {
+  0%, 100% { border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%; }
+  33%       { border-radius: 45% 55% 50% 50% / 55% 45% 55% 45%; }
+  66%       { border-radius: 55% 45% 45% 55% / 45% 50% 50% 55%; }
+}
+
+.animate-float          { animation: float 6s ease-in-out infinite; }
+.animate-float-delayed  { animation: float 7s ease-in-out 2s infinite; }
+.animate-glow-pulse     { animation: glowPulse 3s ease-in-out infinite; }
+
+/* ── Blob ── */
+.blob {
+  border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%;
+  animation: blobMorph 8s ease-in-out infinite;
+}
+
+/* ── Scroll-reveal ── */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Skill bars ── */
+.skill-bar-fill {
+  transition: width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  width: 0%;
+}
+.skill-bar-fill.animated {
+  width: var(--target-width);
+}
+
+/* ── Input glow ── */
+.input-glow:focus {
+  box-shadow: 0 0 20px rgba(196,181,253,0.2), 0 0 40px rgba(196,181,253,0.05);
+  border-color: rgba(196,181,253,0.5);
+  outline: none;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0f172a; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* ── Color utility classes ── */
+.text-violet { color: var(--pastel-violet); }
+.text-blue   { color: var(--pastel-blue);   }
+.text-cyan   { color: var(--pastel-cyan);   }
+.text-orange { color: var(--pastel-orange); }
+.text-pink   { color: var(--pastel-pink);   }
+
+.bg-violet { background-color: var(--pastel-violet); }
+.bg-blue   { background-color: var(--pastel-blue);   }
+.bg-cyan   { background-color: var(--pastel-cyan);   }
+.bg-orange { background-color: var(--pastel-orange); }
+.bg-pink   { background-color: var(--pastel-pink);   }
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon{
+    filter: brightness(0);
+}
+
+.carousel-indicators [data-coreui-target]{
+    background-color:#C4B5FD;
+}
